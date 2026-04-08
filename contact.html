@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | evergarden</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1614850523296-e8c041de83a4?w=1920');
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 { color: #FFD700; margin-bottom: 10px; }
+        p { color: #ccc; margin-bottom: 30px; font-size: 14px; }
+
+        .email-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #FFD700;
+            font-family: monospace;
+            font-size: 18px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .email-box:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .copy-btn {
+            background: #5865F2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover { background: #4752c4; transform: translateY(-2px); }
+
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            color: #888;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        
+        .back-link:hover { color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Contact Management</h2>
+        <p>Click below to copy our official contact email.</p>
+
+        <div class="email-box" id="emailBox" onclick="copyEmail()">
+            yourname@gmail.com
+        </div>
+
+        <button class="copy-btn" id="copyBtn" onclick="copyEmail()">Copy Email Address</button>
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+
+    <script>
+        function copyEmail() {
+            const email = document.getElementById('emailBox').innerText;
+            const btn = document.getElementById('copyBtn');
+            
+            navigator.clipboard.writeText(email).then(() => {
+                btn.innerText = "✅ Copied to Clipboard!";
+                btn.style.background = "#43b581"; // Success Green
+                
+                setTimeout(() => {
+                    btn.innerText = "Copy Email Address";
+                    btn.style.background = "#5865F2";
+                }, 2000);
+            });
+        }
+    </script>
+
+</body>
+</html>
